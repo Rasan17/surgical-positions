@@ -181,7 +181,7 @@ const hipF=37*D,kneeF=80*D;
 const tD=new THREE.Vector3(-Math.cos(hipF),0,Math.sin(hipF)),sD=new THREE.Vector3(-Math.cos(hipF-kneeF),0,Math.sin(hipF-kneeF));
 const kL=hipL.clone().add(tD.clone().multiplyScalar(4.1));kL.y=0.65;
 const aL=kL.clone().add(sD.clone().multiplyScalar(4.0));aL.y=0.5;
-const ftL=aL.clone().add(new THREE.Vector3(sD.z,0,-sD.x).multiplyScalar(-0.9));ftL.y=0.45;
+const ftL=aL.clone().add(new THREE.Vector3(sD.z,0,-sD.x).multiplyScalar(1.0));ftL.y=0.45;
 limb(arr(hipL),arr(kL),0.65);limb(arr(kL),arr(aL),0.45);limb(arr(aL),arr(ftL),0.3);
 const kR=V([-7.4,2.35,1.0]),aR=V([-10.1,1.95,1.1]),ftR=V([-10.4,1.8,1.85]);
 limb(arr(hipR),arr(kR),0.65);limb(arr(kR),arr(aR),0.45);limb(arr(aR),arr(ftR),0.3);
