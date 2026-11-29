@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Park bench position: 3D model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, teaching atlas plate
+   IDEA: an operative-positioning plate from a neurosurgical atlas
+   PICTURE: the interactive 3D patient model itself, large, at the top
+   COLOUR and TYPE: white ground, deep ink, one surgical-blue accent; Source Sans 3
+   LAYOUT: title and byline, model, brief legend beside the numbered key, reference */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#15202b,#e6ebf0);--mute:light-dark(#55626f,#9aa7b3);--line:light-dark(#dde3e8,#26313b);--acc:light-dark(#1f5f9e,#7fb4e6);--panel:light-dark(#f4f7f9,#151c23);--chip:light-dark(#ffffff,#1b242d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,3.5vw,44px) max(4vw,16px) 48px}
+h1{font-size:clamp(28px,4.2vw,42px);line-height:1.08;margin:0 0 8px;font-weight:700;text-wrap:balance;letter-spacing:-0.01em}
+.by{color:var(--mute);margin:0 0 22px;font-size:16px}
+.by b{color:var(--ink);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:9px 13px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--acc)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{border-color:var(--acc);color:var(--acc)}
+#stage{position:relative;width:100%;height:clamp(380px,58vw,560px);border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;cursor:grab;touch-action:none}
+#stage canvas{display:block}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
+.m{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--chip);border:1.5px solid var(--acc);color:var(--ink);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px);margin-top:28px}
+h2{font-size:20px;margin:0 0 10px;font-weight:700}
+.legend dl{margin:0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px 14px}
+.legend dt{font-weight:600}.legend dd{margin:0;color:var(--ink)}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+ol.key{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 18px;font-size:15px}
+ol.key li{display:flex;gap:10px;align-items:baseline}
+ol.key span{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--acc);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transform:translateY(5px)}
+.ref{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+.ref p{margin:0 0 6px}.ref a{color:var(--acc)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.legend dl{grid-template-columns:minmax(0,1fr);gap:2px}.legend dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Park bench position for a right posterior fossa approach</h1>
+<p class="by">Interactive 3D model &middot; <b>Dr G Narenthiran</b> &middot; 29 November 2026</p>
+
+<div class="bar" id="views">
+<button data-v="spine" class="on">Head and neck</button>
+<button data-v="surgeon">Surgeon (posterior)</button>
+<button data-v="face">Mayfield / face</button>
+<button data-v="head">Head end</button>
+<button data-v="feet">Foot end</button>
+<button data-v="axilla">Axilla</button>
+<button data-v="gap">Left arm</button>
+<button data-v="top">Overhead</button>
+<button data-v="legs">Legs</button>
+<button data-v="front">Anterior</button>
+<button id="rotBtn">Auto-rotate: off</button>
+<button id="labBtn">Markers: on</button>
+</div>
+<div id="stage"><div class="hint">Drag to rotate &middot; scroll or pinch to zoom</div></div>
+
+<div class="grid">
+<section class="legend">
+<h2>Positioning</h2>
+<dl>
+<dt>Setting</dt><dd>Lateral oblique (park bench); right-sided lesion, left side dependent.</dd>
+<dt>Trunk</dt><dd>About 30&deg; from vertical toward prone, pivoted on a fixed left flank; table head end at axillary level.</dd>
+<dt>Head</dt><dd>Mayfield: single pin on right superior temporal line, two-pin rocker on left, arch anterior to forehead. Flexed until thyromental distance is 2&ndash;3 fingerbreadths (~30&deg;), rotated 20&deg; to the left, laterally flexed 30&deg; toward the left shoulder to open the atlas&ndash;foramen magnum angle.</dd>
+<dt>Dependent arm</dt><dd>Shoulder abducted 90&deg;, flexed 60&deg;, neutral rotation; elbow 90&deg; on padded board, humerus just clear of table edge; axillary roll just caudal to axilla.</dd>
+<dt>Upper arm</dt><dd>Along the lateral trunk, elbow extended.</dd>
+<dt>Legs</dt><dd>Left hip ~37&deg;, knee ~80&deg;, ankle just posterior to the coronal plane; pillow between knees; gel pad at left fibular head.</dd>
+</dl>
+<p class="note">Schematic teaching model: limbs simplified, angles representative rather than measured. Head angles are relative to the trunk.</p>
+</section>
+<section>
+<h2>Key</h2>
+<ol class="key" id="key"></ol>
+</section>
+</div>
+
+<div class="ref">
+<h2>Reference</h2>
+<p>Velho V, Naik H, et al. Lateral semi-sitting position: a novel method of positioning for posterior fossa surgery. 2019. <a href="https://consensus.app/papers/velho-naik-lateral-semisitting-position-a-novel-method-of/w:e59bba30-8cab-4d8f-8e09-98595b720440/">Source</a></p>
+<p class="note">Further reading: ASA Task Force on Prevention of Perioperative Peripheral Neuropathies. Practice advisory 2018. Anesthesiology 2018;128:11&ndash;26. Rozet I, Vavilala MS. Risks and benefits of patient positioning during neurosurgical care. Anesthesiol Clin 2007;25:631&ndash;653.</p>
+</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const KEY=["Mayfield arch, anterior to forehead","Head: flexion ~30° (thyromental 2–3 FB), rotation 20° and lateral flexion 30° to left","Surgical site: right retromastoid / suboccipital","Left arm: abducted 90°, flexed 60°, neutral rotation, elbow 90°, padded board","Axillary roll just caudal to left axilla","Right arm along lateral trunk, elbow extended","Trunk ~30° from vertical, pivoted on fixed left flank","Left hip ~37° and knee ~80° flexed","Pillow between the knees","Gel pad at left fibular head (common peroneal nerve)","Table head end, just clear of left humerus","Left glenohumeral joint at upper lateral thorax","Left ankle just posterior to coronal plane of left leg","Right (upper) ear; left ear dependent","Single pin: right superior temporal line","Two-pin rocker arm: left side"];
+document.getElementById('key').innerHTML=KEY.map((t,i)=>'<li><span>'+(i+1)+'</span>'+t+'</li>').join('');
+const wrap=document.getElementById('stage');
+const W=()=>wrap.clientWidth,H=()=>wrap.clientHeight;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(38,W()/H(),0.1,200);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(W(),H());wrap.appendChild(ren.domElement);
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.autoRotateSpeed=1.2;
+scene.add(new THREE.HemisphereLight(0xffffff,0x667788,0.75));
+const dl=new THREE.DirectionalLight(0xffffff,0.75);dl.position.set(6,14,-8);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.35);dl2.position.set(-6,6,12);scene.add(dl2);
+const dl3=new THREE.DirectionalLight(0xffffff,0.3);dl3.position.set(14,-2,8);scene.add(dl3);
+const M=(c,r=0.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const skin=M(0xD6A27C,0.65),ear=M(0xC99572,0.6),tbl=M(0x6E7682,0.6),pad=M(0x4F9BD6,0.5),metal=M(0xB8B8BE,0.3,0.7),site=M(0xD9453A,0.5),pil=M(0xE8E6DF,0.9),eyeW=M(0xF4F2EC,0.3),eyeP=M(0x2A2522,0.3);
+const V=a=>new THREE.Vector3(a[0],a[1],a[2]);
+const arr=v=>[v.x,v.y,v.z];
+function ball(p,r,m=skin){const s=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),m);s.position.copy(V(p));scene.add(s);return s}
+function limb(a,b,r,m=skin,cap=true){const A=V(a),B=V(b),d=B.clone().sub(A);const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),20),m);c.position.copy(A.clone().add(B).multiplyScalar(0.5));c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());scene.add(c);if(cap){ball(a,r,m);ball(b,r,m)}}
+function box(p,s,m){const b=new THREE.Mesh(new THREE.BoxGeometry(s[0],s[1],s[2]),m);b.position.copy(V(p));scene.add(b);return b}
+const D=Math.PI/180;
+const TE=1.75,t0=15*D,tilt=30*D,flex=60*D,HEAD_FLEX=30,HEAD_ROT=20,HEAD_LAT=30;
+const ty=1.75-1.72*Math.cos(t0)+1.72*Math.cos(tilt),tz=-1.72*Math.sin(t0)+1.72*Math.sin(tilt);
+const Lat=new THREE.Vector3(0,-Math.cos(tilt),-Math.sin(tilt));
+const Ant=new THREE.Vector3(0,-Math.sin(tilt),Math.cos(tilt));
+const Rt=Lat.clone().negate(),Sup=new THREE.Vector3(1,0,0);
+box([(TE-10.8)/2,-0.3,0],[TE+10.8,0.6,5],tbl);
+limb([-4.0,-0.6,0],[-4.0,-4.8,0],0.6,tbl,false);box([-4.0,-5.1,0],[5,0.5,3],tbl);
+const grid=new THREE.GridHelper(30,30,0x999999,0x999999);grid.position.y=-5.35;grid.material.opacity=0.25;grid.material.transparent=true;scene.add(grid);
+const tg=new THREE.Group();tg.position.set(-0.3,ty,tz);tg.rotation.x=tilt;scene.add(tg);
+const tc=new THREE.Mesh(new THREE.CylinderGeometry(1,1,5.8,28),skin);tc.rotation.z=-Math.PI/2;tc.scale.set(1.72,1,1.05);tg.add(tc);
+const ch=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),skin);ch.position.x=2.7;ch.scale.set(0.9,1.85,1.12);tg.add(ch);
+const pv=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),skin);pv.position.x=-3.0;pv.scale.set(1.0,1.6,1.1);tg.add(pv);
+tg.updateMatrixWorld(true);
+const T=(x,y,z)=>tg.localToWorld(new THREE.Vector3(x,y,z));
+const shL=T(2.6,-1.5,0),shR=T(2.6,1.5,0),neck0=T(3.3,0,0),hipL=T(-3.3,-0.9,0),hipR=T(-3.3,0.9,0);
+const P=T(4.45,0,0.05);
+const qB=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(Rt,Sup,Ant.clone().negate()));
+const q=qB.clone()
+ .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-HEAD_FLEX*D))
+ .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),HEAD_ROT*D))
+ .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),HEAD_LAT*D));
+const rH=new THREE.Vector3(1,0,0).applyQuaternion(q),sH=new THREE.Vector3(0,1,0).applyQuaternion(q),f=new THREE.Vector3(0,0,-1).applyQuaternion(q);
+const hc=P.clone().add(new THREE.Vector3(0,1.1,-0.15).applyQuaternion(q));
+limb(arr(neck0),arr(P),0.55);
+limb(arr(P),arr(P.clone().add(new THREE.Vector3(0,0.45,-0.05).applyQuaternion(q))),0.52);
+ball(arr(hc),1.12);
+const dir=(a,b,c)=>f.clone().multiplyScalar(a).add(sH.clone().multiplyScalar(b)).add(rH.clone().multiplyScalar(c)).normalize();
+const at=(a,b,c,d)=>hc.clone().add(dir(a,b,c).multiplyScalar(d));
+const nose=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.5,16),skin);nose.position.copy(at(0.95,-0.05,0,1.2));nose.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),f);scene.add(nose);
+ball(arr(at(0.75,-0.65,0,1.02)),0.3);
+[1,-1].forEach(sg=>{ball(arr(at(0.82,0.32,0.36*sg,1.0)),0.17,eyeW);ball(arr(at(0.82,0.32,0.36*sg,1.13)),0.08,eyeP);
+const er=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),ear);er.scale.set(0.12,0.4,0.26);
+er.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(rH,sH,f.clone().negate()));
+er.position.copy(hc.clone().add(rH.clone().multiplyScalar(1.1*sg)).add(f.clone().multiplyScalar(-0.12)).add(sH.clone().multiplyScalar(0.05)));scene.add(er)});
+const earR=hc.clone().add(rH.clone().multiplyScalar(1.1));
+const sp=at(-0.7,0.15,0.75,1.1);const sm=new THREE.Mesh(new THREE.SphereGeometry(0.26,16,12),site);sm.position.copy(sp);scene.add(sm);
+const pR=dir(0.15,0.55,0.75),pL1=dir(0.35,0.4,-0.8),pL2=dir(-0.35,0.4,-0.8),pLc=dir(0,0.4,-0.8);
+const oR=hc.clone().add(pR.clone().multiplyScalar(1.6)),oLc=hc.clone().add(pLc.clone().multiplyScalar(1.75));
+const oL1=hc.clone().add(pL1.clone().multiplyScalar(1.55)),oL2=hc.clone().add(pL2.clone().multiplyScalar(1.55));
+limb(arr(oR),arr(hc.clone().add(pR.clone().multiplyScalar(1.1))),0.07,metal,false);ball(arr(oR),0.16,metal);
+limb(arr(oL1),arr(hc.clone().add(pL1.clone().multiplyScalar(1.1))),0.07,metal,false);
+limb(arr(oL2),arr(hc.clone().add(pL2.clone().multiplyScalar(1.1))),0.07,metal,false);
+limb(arr(oL1),arr(oL2),0.11,metal);limb(arr(oLc),arr(oL1.clone().add(oL2).multiplyScalar(0.5)),0.1,metal);ball(arr(oLc),0.18,metal);
+const curve=new THREE.CatmullRomCurve3([oR,at(0.35,0.55,0.55,1.85),at(0.8,0.55,0.15,1.95),at(0.8,0.5,-0.3,1.95),at(0.4,0.45,-0.75,1.9),oLc]);
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,60,0.1,10,false),metal));
+const archTop=curve.getPoint(0.5);
+const BY=Math.min(-0.3,oLc.y-0.3);
+limb(arr(oLc),[oLc.x,BY,oLc.z],0.13,metal);ball([oLc.x,BY,oLc.z],0.2,metal);limb([oLc.x,BY,oLc.z],[oLc.x,BY,-1.9],0.13,metal);ball([oLc.x,BY,-1.9],0.18,metal);limb([oLc.x,BY,-1.9],[TE,-0.3,-1.9],0.13,metal);
+const Hd=Lat.clone().multiplyScalar(Math.cos(flex)).add(Ant.clone().multiplyScalar(Math.sin(flex)));
+const Fd=Ant.clone().multiplyScalar(Math.cos(flex)).sub(Lat.clone().multiplyScalar(Math.sin(flex)));
+const el=shL.clone().add(Hd.clone().multiplyScalar(2.8));
+const wr=el.clone().add(Fd.clone().multiplyScalar(2.5));
+const hd=wr.clone().add(Fd.clone().multiplyScalar(0.45));
+ball(arr(shL),0.5);limb(arr(shL),arr(el),0.42);limb(arr(el),arr(wr),0.35);ball(arr(hd),0.42);
+const bc=el.clone().add(wr).multiplyScalar(0.5).add(Fd.clone().multiplyScalar(0.2)).add(Hd.clone().multiplyScalar(0.48));
+const board=new THREE.Mesh(new THREE.BoxGeometry(1.3,0.15,3.6),pad);
+board.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(1,0,0),Hd.clone().negate(),Fd));
+board.position.copy(bc);scene.add(board);
+limb(arr(bc),[bc.x,-5.1,bc.z],0.1,metal,false);
+const AX=1.4;limb([AX,0.3,-1.6],[AX,0.3,1.6],0.3,pad,false);
+const eR=T(-0.2,2.15,0.05),wR=T(-2.6,2.0,0.1),hR=T(-3.1,1.95,0.12);
+ball(arr(shR),0.5);limb(arr(shR),arr(eR),0.42);limb(arr(eR),arr(wR),0.35);ball(arr(hR),0.4);
+const hipF=37*D,kneeF=80*D;
+const tD=new THREE.Vector3(-Math.cos(hipF),0,Math.sin(hipF)),sD=new THREE.Vector3(-Math.cos(hipF-kneeF),0,Math.sin(hipF-kneeF));
+const kL=hipL.clone().add(tD.clone().multiplyScalar(4.1));kL.y=0.65;
+const aL=kL.clone().add(sD.clone().multiplyScalar(4.0));aL.y=0.5;
+const ftL=aL.clone().add(new THREE.Vector3(sD.z,0,-sD.x).multiplyScalar(-0.9));ftL.y=0.45;
+limb(arr(hipL),arr(kL),0.65);limb(arr(kL),arr(aL),0.45);limb(arr(aL),arr(ftL),0.3);
+const kR=V([-7.4,2.35,1.0]),aR=V([-10.1,1.95,1.1]),ftR=V([-10.4,1.8,1.85]);
+limb(arr(hipR),arr(kR),0.65);limb(arr(kR),arr(aR),0.45);limb(arr(aR),arr(ftR),0.3);
+box([-7.2,1.45,1.3],[2.6,0.5,2.6],pil);
+box([kL.x,0.08,kL.z],[1.4,0.16,1.4],pad);
+const tm=T(0,1.9,0.4),nm=T(3.9,0.2,-1.0);
+const marks=[[archTop.x,archTop.y+0.35,archTop.z+0.2],[nm.x,nm.y,nm.z],[sp.x,sp.y+0.4,sp.z-0.3],[bc.x+0.9,bc.y,bc.z],[AX,0.35,1.95],[eR.x,eR.y+0.55,eR.z],[tm.x,tm.y,tm.z],[kL.x+0.6,kL.y+0.2,kL.z+0.9],[-7.2,1.55,2.8],[kL.x-0.2,0.15,kL.z+0.85],[TE,-0.3,2.6],[shL.x+0.6,shL.y,shL.z-0.6],[aL.x,aL.y+0.6,aL.z-0.5],[earR.x,earR.y+0.5,earR.z-0.3],[oR.x,oR.y+0.4,oR.z],[oLc.x+0.4,oLc.y-0.3,oLc.z-0.3]];
+const els=marks.map((p,i)=>{const d=document.createElement('div');d.className='m';d.textContent=i+1;wrap.appendChild(d);return {d,v:V(p)}});
+let showLab=true,rot=false;
+const views={surgeon:[3,9,-16],head:[17,3,2],top:[-1,22,0.01],front:[2,6,17],feet:[-22,3,0.5],face:[11,2,9],gap:[10,-1,9],legs:[-8,9,11],axilla:[3,1.5,10],spine:[3,7,-11]};
+const targets={gap:[2.3,-0.8,1.0],axilla:[1.8,0.3,0],legs:[-7,0.8,0.5],spine:[3.5,1.2,0.4]};
+function setView(k){cam.position.set(...views[k]);if(k==='face')ctl.target.copy(hc);else ctl.target.set(...(targets[k]||[-1,0,0]));ctl.update();
+document.querySelectorAll('#views button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+document.querySelectorAll('#views button[data-v]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+const rotBtn=document.getElementById('rotBtn'),labBtn=document.getElementById('labBtn');
+rotBtn.addEventListener('click',()=>{rot=!rot;ctl.autoRotate=rot;rotBtn.textContent='Auto-rotate: '+(rot?'on':'off');rotBtn.classList.toggle('on',rot)});
+labBtn.addEventListener('click',()=>{showLab=!showLab;labBtn.textContent='Markers: '+(showLab?'on':'off')});
+setView('spine');
+const ro=new ResizeObserver(()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();ren.setSize(W(),H())});ro.observe(wrap);
+(function loop(){requestAnimationFrame(loop);ctl.update();ren.render(scene,cam);
+const w=W(),h=H();els.forEach(e=>{const p=e.v.clone().project(cam);const vis=showLab&&p.z<1;e.d.style.display=vis?'flex':'none';if(vis){e.d.style.left=((p.x+1)/2*w)+'px';e.d.style.top=((1-p.y)/2*h)+'px'}})})();
+}
+</script>
+</body>
+</html>
