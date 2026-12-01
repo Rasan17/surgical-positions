@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Park bench position: video tour and interactive 3D model</title>
+<meta name="description" content="Teaching video and interactive 3D model of the park bench position for a right posterior fossa approach, by Dr G Narenthiran.">
+<meta property="og:title" content="Park bench position: video tour and interactive 3D model">
+<meta property="og:description" content="Watch the camera tour, then rotate and explore the 3D model yourself.">
+<meta property="og:image" content="https://rasan17.github.io/surgical-positions/media/park-bench-tour-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#15202b,#e6ebf0);--mute:light-dark(#55626f,#9aa7b3);--line:light-dark(#dde3e8,#26313b);--acc:light-dark(#1f5f9e,#7fb4e6);--panel:light-dark(#f4f7f9,#151c23);--chip:light-dark(#ffffff,#1b242d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1400px;margin:0 auto;padding:clamp(20px,3vw,40px) max(3vw,16px) 48px}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.1;margin:0 0 6px;font-weight:700;text-wrap:balance;letter-spacing:-0.01em}
+.by{color:var(--mute);margin:0 0 6px}.by b{color:var(--ink);font-weight:600}
+.lede{margin:0 0 22px;max-width:70ch}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,24px);align-items:start}
+.pane h2{font-size:18px;margin:0 0 8px;font-weight:700;display:flex;gap:10px;align-items:baseline}
+.pane h2 span{font-size:13px;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:0 8px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+video{display:block;width:100%;height:100%;background:#000;object-fit:contain}
+#stage{cursor:grab;touch-action:none}#stage:active{cursor:grabbing}
+#stage canvas{display:block}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none;background:color-mix(in srgb,var(--panel) 80%,transparent);padding:2px 6px;border-radius:6px}
+.badge{position:absolute;right:10px;top:10px;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--acc);color:var(--bg);pointer-events:none;transition:opacity .25s}
+.badge.off{opacity:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--acc)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+ol.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ol.steps li button{width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;line-height:1.3;padding:9px 11px}
+ol.steps b{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:-1px}
+ol.steps small{display:block;color:var(--mute);font-size:12.5px}
+ol.steps li button.on{background:color-mix(in srgb,var(--acc) 10%,var(--chip))}
+.how{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.how h2{font-size:19px;margin:0 0 8px}.how p,.how ul{margin:0 0 10px}.how ul{padding-left:1.2em}
+.note{color:var(--mute);font-size:14px}
+a{color:var(--acc)}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:900px){.pair,.how{grid-template-columns:minmax(0,1fr)}ol.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){ol.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Park bench position: video tour and interactive 3D model</h1>
+<p class="by"><b>Dr G Narenthiran</b> FEBNS FRCS(SN) &middot; right posterior fossa approach</p>
+<p class="lede">Watch the guided camera tour, then explore the position yourself in the interactive 3D model. The model follows the video as it plays; drag it at any time to take over.</p>
+
+<div class="pair">
+<section class="pane" aria-labelledby="vh">
+<h2 id="vh">Video tour <span>53 s</span></h2>
+<div class="frame"><video id="vid" controls playsinline preload="metadata" poster="media/park-bench-tour-poster.jpg">
+<source src="media/park-bench-tour.mp4" type="video/mp4">
+Your browser cannot play this video. <a href="media/park-bench-tour.mp4">Download it (MP4)</a>.
+</video></div>
+</section>
+
+<section class="pane" aria-labelledby="mh">
+<h2 id="mh">Interactive model <span>3D</span></h2>
+<div class="frame" id="stage" role="img" aria-label="Interactive 3D model of a patient in the park bench position"><div class="badge" id="badge">Following video</div><div class="hint">Drag to rotate &middot; scroll or pinch to zoom</div></div>
+<div class="bar">
+<button id="follow" class="on" aria-pressed="true">Follow video: on</button>
+<button id="tour">Play tour in 3D</button>
+<button id="rot" aria-pressed="false">Auto-rotate: off</button>
+<button id="reset">Reset view</button>
+</div>
+</section>
+</div>
+
+<ol class="steps" id="steps" aria-label="Tour steps: select to jump the video and the model to that view"></ol>
+
+<div class="how">
+<section>
+<h2>Positioning at a glance</h2>
+<ul>
+<li>Lateral oblique (park bench), left side dependent, trunk about 30&deg; from vertical toward prone.</li>
+<li>Mayfield fixation: head flexed (thyromental distance 2&ndash;3 fingerbreadths), rotated 20&deg; and laterally flexed 30&deg; to the left.</li>
+<li>Dependent arm on a padded board, axillary roll just caudal to the axilla; upper arm along the trunk.</li>
+<li>Hips and knees flexed, pillow between the knees, gel pad at the left fibular head.</li>
+</ul>
+<p>For the numbered key and full positioning notes, open the <a href="park-bench.html">detailed park bench model</a>.</p>
+</section>
+<section>
+<h2>Using this page</h2>
+<p>Select a step to jump both the video and the model to that view. Switch <b>Follow video</b> off to explore independently, or use <b>Play tour in 3D</b> to run the same camera path in the model without the video.</p>
+<p class="note">Schematic teaching models: the video is a rendered version of the position and the interactive model is a simplified version of it, so small differences in limb shape are expected. Angles are representative rather than measured.</p>
+</section>
+</div>
+
+<footer>
+<p>Reference: Velho V, Naik H, et al. Lateral semi-sitting position: a novel method of positioning for posterior fossa surgery. 2019. <a href="https://consensus.app/papers/velho-naik-lateral-semisitting-position-a-novel-method-of/w:e59bba30-8cab-4d8f-8e09-98595b720440/">Source</a></p>
+<p>&copy; Dr G Narenthiran. Video rendered in KeyShot Studio with an original music score; interactive model built with three.js. <a href="./">All surgical positions</a></p>
+</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const wrap=document.getElementById('stage');
+const W=()=>wrap.clientWidth,H=()=>wrap.clientHeight;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(30,W()/H(),0.1,300);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(W(),H());wrap.appendChild(ren.domElement);
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.autoRotateSpeed=1.2;
+scene.add(new THREE.HemisphereLight(0xffffff,0x667788,0.75));
+const dl=new THREE.DirectionalLight(0xffffff,0.75);dl.position.set(6,14,-8);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.35);dl2.position.set(-6,6,12);scene.add(dl2);
+const dl3=new THREE.DirectionalLight(0xffffff,0.3);dl3.position.set(14,-2,8);scene.add(dl3);
+const M=(c,r=0.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const skin=M(0xD6A27C,0.65),ear=M(0xC99572,0.6),tbl=M(0x6E7682,0.6),pad=M(0x4F9BD6,0.5),metal=M(0xB8B8BE,0.3,0.7),site=M(0xD9453A,0.5),pil=M(0xE8E6DF,0.9),eyeW=M(0xF4F2EC,0.3),eyeP=M(0x2A2522,0.3);
+const V=a=>new THREE.Vector3(a[0],a[1],a[2]);
+const arr=v=>[v.x,v.y,v.z];
+function ball(p,r,m=skin){const s=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),m);s.position.copy(V(p));scene.add(s);return s}
+function limb(a,b,r,m=skin,cap=true){const A=V(a),B=V(b),d=B.clone().sub(A);const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),20),m);c.position.copy(A.clone().add(B).multiplyScalar(0.5));c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());scene.add(c);if(cap){ball(a,r,m);ball(b,r,m)}}
+function box(p,s,m){const b=new THREE.Mesh(new THREE.BoxGeometry(s[0],s[1],s[2]),m);b.position.copy(V(p));scene.add(b);return b}
+const D=Math.PI/180;
+const TE=1.75,t0=15*D,tilt=30*D,flex=60*D,HEAD_FLEX=30,HEAD_ROT=20,HEAD_LAT=30;
+const ty=1.75-1.72*Math.cos(t0)+1.72*Math.cos(tilt),tz=-1.72*Math.sin(t0)+1.72*Math.sin(tilt);
+const Lat=new THREE.Vector3(0,-Math.cos(tilt),-Math.sin(tilt));
+const Ant=new THREE.Vector3(0,-Math.sin(tilt),Math.cos(tilt));
+const Rt=Lat.clone().negate(),Sup=new THREE.Vector3(1,0,0);
+box([(TE-10.8)/2,-0.3,0],[TE+10.8,0.6,5],tbl);
+limb([-4.0,-0.6,0],[-4.0,-4.8,0],0.6,tbl,false);box([-4.0,-5.1,0],[5,0.5,3],tbl);
+const grid=new THREE.GridHelper(30,30,0x999999,0x999999);grid.position.y=-5.35;grid.material.opacity=0.25;grid.material.transparent=true;scene.add(grid);
+const tg=new THREE.Group();tg.position.set(-0.3,ty,tz);tg.rotation.x=tilt;scene.add(tg);
+const tc=new THREE.Mesh(new THREE.CylinderGeometry(1,1,5.8,28),skin);tc.rotation.z=-Math.PI/2;tc.scale.set(1.72,1,1.05);tg.add(tc);
+const ch=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),skin);ch.position.x=2.7;ch.scale.set(0.9,1.85,1.12);tg.add(ch);
+const pv=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),skin);pv.position.x=-3.0;pv.scale.set(1.0,1.6,1.1);tg.add(pv);
+tg.updateMatrixWorld(true);
+const T=(x,y,z)=>tg.localToWorld(new THREE.Vector3(x,y,z));
+const shL=T(2.6,-1.5,0),shR=T(2.6,1.5,0),neck0=T(3.3,0,0),hipL=T(-3.3,-0.9,0),hipR=T(-3.3,0.9,0);
+const P=T(4.45,0,0.05);
+const qB=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(Rt,Sup,Ant.clone().negate()));
+const q=qB.clone()
+ .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-HEAD_FLEX*D))
+ .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),HEAD_ROT*D))
+ .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),HEAD_LAT*D));
+const rH=new THREE.Vector3(1,0,0).applyQuaternion(q),sH=new THREE.Vector3(0,1,0).applyQuaternion(q),f=new THREE.Vector3(0,0,-1).applyQuaternion(q);
+const hc=P.clone().add(new THREE.Vector3(0,1.1,-0.15).applyQuaternion(q));
+limb(arr(neck0),arr(P),0.55);
+limb(arr(P),arr(P.clone().add(new THREE.Vector3(0,0.45,-0.05).applyQuaternion(q))),0.52);
+ball(arr(hc),1.12);
+const dir=(a,b,c)=>f.clone().multiplyScalar(a).add(sH.clone().multiplyScalar(b)).add(rH.clone().multiplyScalar(c)).normalize();
+const at=(a,b,c,d)=>hc.clone().add(dir(a,b,c).multiplyScalar(d));
+const nose=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.5,16),skin);nose.position.copy(at(0.95,-0.05,0,1.2));nose.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),f);scene.add(nose);
+ball(arr(at(0.75,-0.65,0,1.02)),0.3);
+[1,-1].forEach(sg=>{ball(arr(at(0.82,0.32,0.36*sg,1.0)),0.17,eyeW);ball(arr(at(0.82,0.32,0.36*sg,1.13)),0.08,eyeP);
+const er=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),ear);er.scale.set(0.12,0.4,0.26);
+er.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(rH,sH,f.clone().negate()));
+er.position.copy(hc.clone().add(rH.clone().multiplyScalar(1.1*sg)).add(f.clone().multiplyScalar(-0.12)).add(sH.clone().multiplyScalar(0.05)));scene.add(er)});
+const earR=hc.clone().add(rH.clone().multiplyScalar(1.1));
+const sp=at(-0.7,0.15,0.75,1.1);const sm=new THREE.Mesh(new THREE.SphereGeometry(0.26,16,12),site);sm.position.copy(sp);scene.add(sm);
+const pR=dir(0.15,0.55,0.75),pL1=dir(0.35,0.4,-0.8),pL2=dir(-0.35,0.4,-0.8),pLc=dir(0,0.4,-0.8);
+const oR=hc.clone().add(pR.clone().multiplyScalar(1.6)),oLc=hc.clone().add(pLc.clone().multiplyScalar(1.75));
+const oL1=hc.clone().add(pL1.clone().multiplyScalar(1.55)),oL2=hc.clone().add(pL2.clone().multiplyScalar(1.55));
+limb(arr(oR),arr(hc.clone().add(pR.clone().multiplyScalar(1.1))),0.07,metal,false);ball(arr(oR),0.16,metal);
+limb(arr(oL1),arr(hc.clone().add(pL1.clone().multiplyScalar(1.1))),0.07,metal,false);
+limb(arr(oL2),arr(hc.clone().add(pL2.clone().multiplyScalar(1.1))),0.07,metal,false);
+limb(arr(oL1),arr(oL2),0.11,metal);limb(arr(oLc),arr(oL1.clone().add(oL2).multiplyScalar(0.5)),0.1,metal);ball(arr(oLc),0.18,metal);
+const curve=new THREE.CatmullRomCurve3([oR,at(0.35,0.55,0.55,1.85),at(0.8,0.55,0.15,1.95),at(0.8,0.5,-0.3,1.95),at(0.4,0.45,-0.75,1.9),oLc]);
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,60,0.1,10,false),metal));
+const archTop=curve.getPoint(0.5);
+const BY=Math.min(-0.3,oLc.y-0.3);
+limb(arr(oLc),[oLc.x,BY,oLc.z],0.13,metal);ball([oLc.x,BY,oLc.z],0.2,metal);limb([oLc.x,BY,oLc.z],[oLc.x,BY,-1.9],0.13,metal);ball([oLc.x,BY,-1.9],0.18,metal);limb([oLc.x,BY,-1.9],[TE,-0.3,-1.9],0.13,metal);
+const Hd=Lat.clone().multiplyScalar(Math.cos(flex)).add(Ant.clone().multiplyScalar(Math.sin(flex)));
+const Fd=Ant.clone().multiplyScalar(Math.cos(flex)).sub(Lat.clone().multiplyScalar(Math.sin(flex)));
+const el=shL.clone().add(Hd.clone().multiplyScalar(2.8));
+const wr=el.clone().add(Fd.clone().multiplyScalar(2.5));
+const hd=wr.clone().add(Fd.clone().multiplyScalar(0.45));
+ball(arr(shL),0.5);limb(arr(shL),arr(el),0.42);limb(arr(el),arr(wr),0.35);ball(arr(hd),0.42);
+const bc=el.clone().add(wr).multiplyScalar(0.5).add(Fd.clone().multiplyScalar(0.2)).add(Hd.clone().multiplyScalar(0.48));
+const board=new THREE.Mesh(new THREE.BoxGeometry(1.3,0.15,3.6),pad);
+board.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(1,0,0),Hd.clone().negate(),Fd));
+board.position.copy(bc);scene.add(board);
+limb(arr(bc),[bc.x,-5.1,bc.z],0.1,metal,false);
+const AX=1.4;limb([AX,0.3,-1.6],[AX,0.3,1.6],0.3,pad,false);
+const eR=T(-0.2,2.15,0.05),wR=T(-2.6,2.0,0.1),hR=T(-3.1,1.95,0.12);
+ball(arr(shR),0.5);limb(arr(shR),arr(eR),0.42);limb(arr(eR),arr(wR),0.35);ball(arr(hR),0.4);
+const hipF=37*D,kneeF=80*D;
+const tD=new THREE.Vector3(-Math.cos(hipF),0,Math.sin(hipF)),sD=new THREE.Vector3(-Math.cos(hipF-kneeF),0,Math.sin(hipF-kneeF));
+const kL=hipL.clone().add(tD.clone().multiplyScalar(4.1));kL.y=0.65;
+const aL=kL.clone().add(sD.clone().multiplyScalar(4.0));aL.y=0.5;
+const ftL=aL.clone().add(new THREE.Vector3(sD.z,0,-sD.x).multiplyScalar(1.0));ftL.y=0.45;
+limb(arr(hipL),arr(kL),0.65);limb(arr(kL),arr(aL),0.45);limb(arr(aL),arr(ftL),0.3);
+const kR=V([-7.4,2.35,1.0]),aR=V([-10.1,1.95,1.1]),ftR=V([-10.4,1.8,1.85]);
+limb(arr(hipR),arr(kR),0.65);limb(arr(kR),arr(aR),0.45);limb(arr(aR),arr(ftR),0.3);
+box([-7.2,1.45,1.3],[2.6,0.5,2.6],pil);
+box([kL.x,0.08,kL.z],[1.4,0.16,1.4],pad);
+
+/* ---- Camera tour: the same path as the rendered video, mapped into model units ----
+   World axes match the video: +X head, -X feet, +Z front (face), -Z back, +Y up. */
+const S=9.6;                                   // model units per metre of the video scene
+const Cw=new THREE.Vector3(-2.4,0.9,0), Hw=hc.clone(), Fw=new THREE.Vector3(-9.6,1.0,0.4);
+const lerpV=(a,b,u)=>a.clone().lerp(b,u), ease=u=>u*u*(3-2*u);
+function sph(T,az,inc,d){const a=az*D,i=inc*D;d*=S;return new THREE.Vector3(T.x-d*Math.cos(a)*Math.cos(i),T.y+d*Math.sin(i),T.z-d*Math.sin(a)*Math.cos(i))}
+const K={flyEnd:[Fw,180,Math.atan2(1.4,0.7)/D,Math.hypot(0.7,1.4)],back:[Cw,90,12,3.4],feet:[Cw,0,12,3.4],front:[Cw,-90,12,3.4],
+ overHead:[Hw,-180,62,2.3],orbitEnd:[Cw,-540,28,3.6],headBed:[Hw,-540,8,1.9]};
+function sphseg(A,B,u){const e=ease(u);const T=lerpV(A[0],B[0],e);return [sph(T,A[1]+(B[1]-A[1])*e,A[2]+(B[2]-A[2])*e,A[3]+(B[3]-A[3])*e),T]}
+function fly(u){const e=ease(u),T=lerpV(Hw,Fw,e);
+ const P0=Hw.clone().add(new THREE.Vector3(1.9*S,0.3*S,0)),P1=Fw.clone().add(new THREE.Vector3(0.7*S,1.4*S,0));
+ const P=lerpV(P0,P1,e);P.y+=0.45*S*Math.sin(Math.PI*e);P.z=0;return [P,T]}
+const hold=k=>()=>[sph(...K[k]),K[k][0]];
+const SEGS=[[1.5,()=>fly(0)],[8,fly],[0.5,()=>fly(1)],
+ [5,u=>sphseg(K.flyEnd,K.back,u)],[1.5,hold('back')],
+ [5,u=>sphseg(K.back,K.feet,u)],[1.5,hold('feet')],
+ [5,u=>sphseg(K.feet,K.front,u)],[1.5,hold('front')],
+ [5,u=>sphseg(K.front,K.overHead,u)],[12,u=>sphseg(K.overHead,K.orbitEnd,u)],
+ [4,u=>sphseg(K.orbitEnd,K.headBed,u)],[2.5,hold('headBed')]];
+const TOTAL=SEGS.reduce((s,x)=>s+x[0],0);
+function pathAt(t){t=Math.max(0,Math.min(TOTAL,t));let acc=0;for(const [d,f] of SEGS){if(t<=acc+d)return f((t-acc)/d);acc+=d}return SEGS[SEGS.length-1][1](1)}
+
+// [segment start (s), jump-to time when the camera has settled on that view (s), title, subtitle]
+const STEPS=[[0,0,'Over the patient','Head of bed to the feet'],[10,15.2,'From the back','Surgeon’s side'],[16.5,21.7,'From the feet','Foot end of the table'],
+ [23,28.2,'From the front','Face and anterior trunk'],[29.5,29.6,'Over the head and 360°','Full circuit of the patient'],[46.5,50.6,'Head of the bed','Anaesthetist’s view']];
+const stepsEl=document.getElementById('steps');
+stepsEl.innerHTML=STEPS.map((s,i)=>'<li><button data-i="'+i+'"><b>'+(i+1)+'</b><span>'+s[2]+'<small>'+s[3]+'</small></span></button></li>').join('');
+const stepBtns=[...stepsEl.querySelectorAll('button')];
+const stepAt=t=>{let k=0;STEPS.forEach((s,i)=>{if(t>=s[0]-0.01)k=i});return k};
+
+const vid=document.getElementById('vid'),badge=document.getElementById('badge');
+const followBtn=document.getElementById('follow'),tourBtn=document.getElementById('tour'),rotBtn=document.getElementById('rot');
+let follow=true,tour=null,rot=false;
+function setFollow(on){follow=on;followBtn.classList.toggle('on',on);followBtn.setAttribute('aria-pressed',on);followBtn.textContent='Follow video: '+(on?'on':'off');if(on)stopTour();setRot(false);updateBadge()}
+function setRot(on){rot=on;ctl.autoRotate=on;rotBtn.classList.toggle('on',on);rotBtn.setAttribute('aria-pressed',on);rotBtn.textContent='Auto-rotate: '+(on?'on':'off')}
+function stopTour(){tour=null;tourBtn.textContent='Play tour in 3D';tourBtn.classList.remove('on');updateBadge()}
+function updateBadge(){badge.textContent=tour?'Playing tour':'Following video';badge.classList.toggle('off',!(tour||follow))}
+function place(t){const [P,T]=pathAt(t);cam.position.copy(P);ctl.target.copy(T);cam.up.set(0,1,0);cam.lookAt(T);markStep(t)}
+function markStep(t){const k=t<0?-1:stepAt(t);stepBtns.forEach((b,i)=>b.classList.toggle('on',i===k))}
+// user grabbing the model hands control to them
+ren.domElement.addEventListener('pointerdown',()=>{if(follow)setFollow(false);if(tour)stopTour()});
+ren.domElement.addEventListener('wheel',()=>{if(follow)setFollow(false);if(tour)stopTour()},{passive:true});
+followBtn.addEventListener('click',()=>{setFollow(!follow);if(follow)place(vt())});
+tourBtn.addEventListener('click',()=>{if(tour){stopTour();return}setFollow(false);setRot(false);if(!vid.paused)vid.pause();
+ tour={t0:performance.now()/1000-(0)};tourBtn.textContent='Stop 3D tour';tourBtn.classList.add('on');updateBadge()});
+rotBtn.addEventListener('click',()=>{if(!rot){if(follow)setFollow(false);if(tour)stopTour()}setRot(!rot)});
+document.getElementById('reset').addEventListener('click',()=>{stopTour();setRot(false);setFollow(true);place(vt())});
+let want=null;   // step the user picked; used until the video has actually seeked there
+const vt=()=>(want!==null&&Math.abs((vid.currentTime||0)-want)>0.25)?want:(vid.currentTime||0);
+stepBtns.forEach(b=>b.addEventListener('click',()=>{const t=STEPS[+b.dataset.i][1]+0.05;stopTour();setRot(false);
+ want=t;try{vid.currentTime=t}catch(e){} setFollow(true);place(t)}));
+vid.addEventListener('seeked',()=>{if(want!==null&&Math.abs(vid.currentTime-want)<0.25)want=null;if(follow)place(vt())});
+vid.addEventListener('play',()=>{if(tour)stopTour();if(want!==null&&Math.abs(vid.currentTime-want)>0.25){try{vid.currentTime=want}catch(e){}}});
+vid.addEventListener('timeupdate',()=>{if(want!==null&&!vid.paused&&Math.abs(vid.currentTime-want)<0.25)want=null});
+place(0);
+
+const ro=new ResizeObserver(()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();ren.setSize(W(),H())});ro.observe(wrap);
+(function loop(){requestAnimationFrame(loop);
+ if(tour){const t=performance.now()/1000-tour.t0;if(t>TOTAL){stopTour()}else place(t)}
+ else if(follow){place(vt())}
+ else {ctl.update();markStep(-1)}
+ ren.render(scene,cam)})();
+}
+</script>
+</body>
+</html>
