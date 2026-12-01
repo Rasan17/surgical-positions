@@ -41,6 +41,10 @@ ol.steps li button.on{background:color-mix(in srgb,var(--acc) 10%,var(--chip))}
 .how{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
 .how h2{font-size:19px;margin:0 0 8px}.how p,.how ul{margin:0 0 10px}.how ul{padding-left:1.2em}
 .note{color:var(--mute);font-size:14px}
+.yt{margin:10px 0 0;font-size:15px}
+.about{margin-top:30px;max-width:900px}.about h2{font-size:21px;margin:0 0 8px}.about p{margin:0 0 12px}
+.about h3{font-size:15px;margin:16px 0 6px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+ol.refs{margin:0;padding-left:1.4em;font-size:14px;color:var(--mute)}ol.refs li{margin:0 0 4px;overflow-wrap:anywhere}
 a{color:var(--acc)}
 footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 @media(max-width:900px){.pair,.how{grid-template-columns:minmax(0,1fr)}ol.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -60,6 +64,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
 <source src="media/park-bench-tour.mp4" type="video/mp4">
 Your browser cannot play this video. <a href="media/park-bench-tour.mp4">Download it (MP4)</a>.
 </video></div>
+<p class="yt">The video can also be found on YouTube: <a href="https://youtu.be/wNWpNdh0QDM">youtu.be/wNWpNdh0QDM</a></p>
 </section>
 
 <section class="pane" aria-labelledby="mh">
@@ -76,11 +81,24 @@ Your browser cannot play this video. <a href="media/park-bench-tour.mp4">Downloa
 
 <ol class="steps" id="steps" aria-label="Tour steps: select to jump the video and the model to that view"></ol>
 
+<section class="about" aria-labelledby="ah">
+<h2 id="ah">About the park bench position</h2>
+<p>The park bench position is used chiefly for lateral posterior fossa lesions. Compared with the lateral position, the ipsilateral (upper) shoulder is rolled forward and drawn caudally, and the dependent arm is placed beyond the head end of the table, in a sling or on a low arm board between the table and the head holder. This gives the surgeon working space between the ipsilateral shoulder and the surgical field. There is little consensus on what constitutes the park bench position. Some authors use the term for the true lateral position. Others describe a modest forward tilt, while others equate it with the three-quarter prone position, in which the torso is rotated about 45&deg; from true lateral towards prone. How much head flexion, rotation and lateral tilt are needed depends on how far the torso has been rotated towards prone and on where the lesion is. Ideally, the craniotomy site should be the highest point, with the operative field roughly parallel to the floor.</p>
+<h3>Key sources</h3>
+<ol class="refs">
+<li>Salcman M, Heros RC, et al. Suboccipital craniectomy: retromastoid approach for acoustic schwannoma. Springer; 2004 (book chapter). <a href="https://doi.org/10.1007/978-1-4419-9007-5_1">doi:10.1007/978-1-4419-9007-5_1</a></li>
+<li>Velho VL, Naik H, et al. Lateral semi-sitting position: a novel method of patient&rsquo;s head positioning in suboccipital retrosigmoid approaches. Asian J Neurosurg. 2019. <a href="https://doi.org/10.4103/ajns.ajns_203_17">doi:10.4103/ajns.ajns_203_17</a></li>
+<li>Rice-Canetto TE, Reier L, et al. Optimal patient positioning for microvascular decompression of trigeminal neuralgia utilizing the &ldquo;Arrowhead&rdquo; technique: a technical report. Cureus. 2024. <a href="https://doi.org/10.7759/cureus.75966">doi:10.7759/cureus.75966</a></li>
+<li>&Ccedil;ivelek E, Erdo&#287;an E, et al. A new method of patient&rsquo;s head positioning in suboccipital retrosigmoid approach. Neurol India. 2009. <a href="https://doi.org/10.4103/0028-3886.59476">doi:10.4103/0028-3886.59476</a></li>
+<li>Rozet I, Vavilala MS. Risks and benefits of patient positioning during neurosurgical care. Anesthesiol Clin. 2007;25:631&ndash;53. <a href="https://doi.org/10.1016/j.anclin.2007.05.009">doi:10.1016/j.anclin.2007.05.009</a></li>
+</ol>
+</section>
+
 <div class="how">
 <section>
-<h2>Positioning at a glance</h2>
+<h2>This model&rsquo;s configuration</h2>
 <ul>
-<li>Lateral oblique (park bench), left side dependent, trunk about 30&deg; from vertical toward prone.</li>
+<li>One representative configuration: left side dependent, torso rotated about 30&deg; from true lateral towards prone.</li>
 <li>Mayfield fixation: head flexed (thyromental distance 2&ndash;3 fingerbreadths), rotated 20&deg; and laterally flexed 30&deg; to the left.</li>
 <li>Dependent arm on a padded board, axillary roll just caudal to the axilla; upper arm along the trunk.</li>
 <li>Hips and knees flexed, pillow between the knees, gel pad at the left fibular head.</li>
@@ -95,7 +113,7 @@ Your browser cannot play this video. <a href="media/park-bench-tour.mp4">Downloa
 </div>
 
 <footer>
-<p>Reference: Velho V, Naik H, et al. Lateral semi-sitting position: a novel method of positioning for posterior fossa surgery. 2019. <a href="https://consensus.app/papers/velho-naik-lateral-semisitting-position-a-novel-method-of/w:e59bba30-8cab-4d8f-8e09-98595b720440/">Source</a></p>
+<p>Created with the assistance of Claude AI and KeyShot Studio.</p>
 <p>&copy; Dr G Narenthiran. Video rendered in KeyShot Studio with an original music score; interactive model built with three.js. <a href="./">All surgical positions</a></p>
 </footer>
 </main>
